@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive lesson on diction, style, and sentence function in informational text.">
+  <title>Language Features | Learner Exemplar</title>
+  <style>
+    :root {
+      --navy: #003049;
+      --blue: #669BBC;
+      --red: #780000;
+      --cream: #FDF0D5;
+      --white: #fffdf8;
+      --ink: #14232c;
+      --muted: #52636d;
+      --shadow: 0 12px 30px rgba(0, 48, 73, .10);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.65;
+      cursor: crosshair;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: var(--navy);
+      color: var(--cream); box-shadow: 0 5px 18px rgba(0,0,0,.14);
+    }
+    .nav-wrap {
+      max-width: 1180px; margin: auto; padding: 13px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { font-weight: 850; letter-spacing: .04em; font-size: 1rem; }
+    .brand span { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link, .home-btn {
+      text-decoration: none; border: 1px solid rgba(253,240,213,.35);
+      color: var(--cream); padding: 8px 13px; border-radius: 999px;
+      font-size: .9rem; font-weight: 700; transition: .2s;
+    }
+    .nav-link:hover, .home-btn:hover { background: var(--blue); color: var(--navy); }
+    .home-btn { background: var(--red); border-color: var(--red); }
+    .hero {
+      background: var(--navy); color: var(--cream); padding: 76px 22px 86px;
+      position: relative; overflow: hidden;
+    }
+    .hero:before, .hero:after {
+      content: ""; position: absolute; border: 1px solid rgba(102,155,188,.35);
+      border-radius: 50%; width: 360px; height: 360px; pointer-events: none;
+    }
+    .hero:before { right: -100px; top: -170px; }
+    .hero:after { right: 90px; bottom: -300px; width: 470px; height: 470px; }
+    .hero-inner { max-width: 1180px; margin: auto; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block; background: var(--blue); color: var(--navy);
+      padding: 5px 12px; border-radius: 999px; font-size: .78rem;
+      font-weight: 850; letter-spacing: .1em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.7rem); line-height: 1.06; max-width: 850px; margin: 18px 0; letter-spacing: -.045em; }
+    .hero p { color: #e9e2d4; max-width: 700px; font-size: 1.1rem; }
+    .hero-cta {
+      display: inline-block; margin-top: 18px; background: var(--cream); color: var(--navy);
+      text-decoration: none; padding: 12px 19px; border-radius: 12px; font-weight: 850;
+    }
+    .layout {
+      max-width: 1180px; margin: -28px auto 0; padding: 0 22px 70px;
+      display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 25px; position: relative;
+    }
+    .sidebar {
+      align-self: start; position: sticky; top: 82px; background: var(--white);
+      border: 1px solid rgba(0,48,73,.08); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+    }
+    .sidebar h3 { color: var(--navy); margin: 0 0 12px; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+    .sidebar a {
+      display: block; padding: 9px 10px; text-decoration: none; border-radius: 10px;
+      color: var(--muted); font-size: .92rem; font-weight: 650;
+    }
+    .sidebar a:hover { background: var(--cream); color: var(--red); }
+    main { min-width: 0; }
+    .card {
+      background: var(--white); border: 1px solid rgba(0,48,73,.08);
+      border-radius: var(--radius); padding: clamp(22px, 4vw, 36px);
+      margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .section-kicker { color: var(--red); text-transform: uppercase; font-weight: 850; letter-spacing: .12em; font-size: .75rem; }
+    h2 { color: var(--navy); font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; margin: 7px 0 15px; }
+    h3 { color: var(--navy); margin: 18px 0 7px; }
+    p { margin: 9px 0 14px; }
+    .objective-grid, .concept-grid, .level-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .mini {
+      background: var(--cream); border-left: 4px solid var(--blue);
+      padding: 15px 16px; border-radius: 12px;
+    }
+    .mini strong { color: var(--navy); display: block; margin-bottom: 3px; }
+    .definition {
+      background: #eaf2f6; border-radius: 14px; padding: 17px 19px;
+      border-left: 5px solid var(--blue); margin: 16px 0;
+    }
+    .definition strong { color: var(--navy); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .compare article { border-radius: 15px; padding: 18px; }
+    .informal { background: #f8e6e2; border-top: 5px solid var(--red); }
+    .formal { background: #e7f0f4; border-top: 5px solid var(--blue); }
+    .tag { display: inline-block; border-radius: 999px; padding: 3px 9px; font-size: .75rem; font-weight: 850; }
+    .tag.red { background: var(--red); color: white; }
+    .tag.blue { background: var(--blue); color: var(--navy); }
+    .callout { background: var(--navy); color: var(--cream); border-radius: 16px; padding: 20px; margin-top: 16px; }
+    .callout strong { color: #b8d6e7; }
+    .example-list { padding-left: 21px; }
+    .example-list li { margin: 8px 0; }
+    .quiz-question { padding: 16px 0; border-bottom: 1px solid #e5e9e9; }
+    .quiz-question:last-child { border-bottom: 0; }
+    .quiz-question p { font-weight: 800; color: var(--navy); }
+    .option { display: block; margin: 7px 0; font-weight: 500; }
+    .option input { accent-color: var(--red); margin-right: 8px; }
+    .score-box { margin-top: 15px; padding: 15px; border-radius: 12px; background: var(--cream); color: var(--navy); font-weight: 800; }
+    footer { text-align: center; padding: 30px 20px; background: var(--navy); color: var(--cream); }
+    footer span { color: var(--blue); font-weight: 800; }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; margin-top: -20px; }
+      .sidebar { position: static; }
+      .sidebar nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .nav-link { display: none; }
+    }
+    @media (max-width: 560px) {
+      .nav-wrap { padding: 12px 15px; }
+      .hero { padding: 58px 18px 70px; }
+      .layout { padding-left: 14px; padding-right: 14px; }
+      .objective-grid, .concept-grid, .level-grid, .compare { grid-template-columns: 1fr; }
+      .sidebar nav { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <div class="brand">LEARNING <span>EXEMPLAR </span></div>
+      <div class="nav-actions">
+        <a class="nav-link" href="#objectives">Objectives</a>
+        <a class="nav-link" href="#diction">Diction</a>
+        <a class="nav-link" href="#style">Style</a>
+        <a class="nav-link" href="#sentence-function">Sentence Function</a>
+        <!-- HOME BUTTON: change index.html if your homepage has a different filename or folder. -->
+        <a class="home-btn" href="home.html" aria-label="Go to home page">⌂ Home</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">English • Informational Text</span>
+      <h1>Language Features:<br>Diction, Style, and Sentence Function</h1>
+      <a class="hero-cta" href="#lesson-start">Start the lesson ↓</a>
+    </div>
+  </section>
+
+  <div class="layout" id="lesson-start">
+    <aside class="sidebar">
+      <h3>Lesson guide</h3>
+      <nav>
+        <a href="#objectives">01 · Objectives</a>
+        <a href="#overview">02 · Overview</a>
+        <a href="#diction">03 · Diction</a>
+        <a href="#levels">04 · Levels of Diction</a>
+        <a href="#style">05 · Style</a>
+        <a href="#sentence-function">06 · Sentence Function</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="card" id="objectives">
+        <div class="section-kicker">Before you begin</div>
+        <h2>Learning objectives</h2>
+        <p>By the end of this lesson, you should be able to:</p>
+        <div class="objective-grid">
+          <div class="mini"><strong>Identify diction</strong>Recognize a writer's choice of words.</div>
+          <div class="mini"><strong>Describe style</strong>Explain how a writer expresses ideas through language.</div>
+          <div class="mini"><strong>Recognize sentence functions</strong>Distinguish declarative, interrogative, and imperative sentences.</div>
+          <div class="mini"><strong>Apply the concepts</strong>Analyze examples and transform sentences according to their function.</div>
+        </div>
+      </section>
+
+      <section class="card" id="overview">
+        <div class="section-kicker">Lesson overview</div>
+        <h2>Three language features</h2>
+        <p>Informational texts communicate facts and explain topics. The lesson focuses on three language features that shape how information is presented:</p>
+        <div class="concept-grid">
+          <div class="mini"><strong>01 · Diction</strong>The choice of words by the writer.</div>
+          <div class="mini"><strong>02 · Style</strong>The way a writer expresses ideas through language.</div>
+          <div class="mini"><strong>03 · Sentence function</strong>What a sentence is meant to do: ask, state, or command.</div>
+        </div>
+      </section>
+
+      <section class="card" id="diction">
+        <div class="section-kicker">Part 01</div>
+        <h2>Diction</h2>
+        <div class="definition"><strong>Diction</strong> is the choice of words by the writer.</div>
+        <p>Good diction in informational text should be:</p>
+        <ul class="example-list">
+          <li><strong>Accurate</strong> — the words correctly communicate the information.</li>
+          <li><strong>Appropriate</strong> — the words suit the topic, purpose, and audience.</li>
+          <li><strong>Easy to understand</strong> — the target audience can understand the message.</li>
+        </ul>
+        <h3>Example: choosing precise words</h3>
+        <div class="compare">
+          <article class="informal">
+            <span class="tag red">Less specific</span>
+            <p><strong>“The weather was really bad.”</strong></p>
+            <p>This statement is broad and does not explain what happened.</p>
+          </article>
+          <article class="formal">
+            <span class="tag blue">More specific</span>
+            <p><strong>“The community experienced heavy rainfall and strong winds.”</strong></p>
+            <p>This gives the reader clearer details about the weather.</p>
+          </article>
+        </div>
+        <h3>What writers consider</h3>
+        <div class="level-grid">
+          <div class="mini"><strong>Audience</strong>Who will read the text?</div>
+          <div class="mini"><strong>Purpose</strong>Why is the text being written?</div>
+          <div class="mini"><strong>Topic</strong>What is being discussed?</div>
+          <div class="mini"><strong>Tone</strong>What is the attitude?</div>
+        </div>
+      </section>
+
+      <section class="card" id="levels">
+        <div class="section-kicker">Part 02</div>
+        <h2>Levels of diction</h2>
+        <div class="level-grid">
+          <div class="mini"><strong>Formal</strong>Uses sophisticated words.</div>
+          <div class="mini"><strong>Technical</strong>Uses specialized words to explain a subject or concepts.</div>
+          <div class="mini"><strong>Jargon</strong>Uses specialized words within a particular group or profession.</div>
+          <div class="mini"><strong>Remember</strong>Choose words that fit the intended readers and the subject being discussed.</div>
+        </div>
+      </section>
+
+      <section class="card" id="style">
+        <div class="section-kicker">Part 03</div>
+        <h2>Style</h2>
+        <div class="definition"><strong>Style</strong> is the way a writer expresses ideas through language.</div>
+        <p>The lesson compares two ways of expressing an idea about plastic pollution:</p>
+        <div class="compare">
+          <article class="informal">
+            <span class="tag red">Informal and emotional</span>
+            <p><strong>“Plastic pollution is really destroying everything and it’s super terrible!”</strong></p>
+          </article>
+          <article class="formal">
+            <span class="tag blue">Formal and objective</span>
+            <p><strong>“Plastic pollution can harm marine life and contribute to environmental problems.”</strong></p>
+          </article>
+        </div>
+        <div class="callout"><strong>Key idea:</strong><br>The wording and tone affect how the reader receives the information. The second example presents the topic in a more formal and objective way.</div>
+      </section>
+
+      <section class="card" id="sentence-function">
+        <div class="section-kicker">Part 04</div>
+        <h2>Sentence function</h2>
+        <div class="definition"><strong>Sentence function</strong> refers to what a sentence is meant to do: ask, state, or command.</div>
+        <div class="level-grid">
+          <div class="mini"><strong>Declarative — stating</strong>Example: “Influenza is a contagious viral infection caused by influenza viruses.”</div>
+          <div class="mini"><strong>Interrogative — asking</strong>Example: “Why is proper waste disposal important?”</div>
+          <div class="mini"><strong>Imperative — commanding</strong>Example: “Conserve energy by turning off the switch when not in use.”</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p><span>Learner Exemplar </span> · Diction, Style, and Sentence Function</p>
+    <a class="home-btn" href="home.html">⌂ Back to Home</a>
+  </footer>
+</body>
+</html>

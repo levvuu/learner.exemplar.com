@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive lesson about multimedia, animation, and dynamic visuals.">
+<title>Multimedia Elements | Animation & Dynamic Visuals</title>
+<style>
+:root{
+  --navy:#003049;--blue:#669BBC;--red:#780000;--cream:#FDF0D5;
+  --white:#fffdf8;--ink:#172832;--muted:#52636d;
+  --shadow:0 12px 30px rgba(0,48,73,.10);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;
+      cursor: crosshair;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65
+}
+a{color:inherit}
+.topbar{
+position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream);box-shadow:0 5px 18px #0002}
+.nav-wrap{max-width:1200px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:900;letter-spacing:.06em}.brand span{color:var(--blue)}
+.nav-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.nav-link,.home-btn{border:1px solid #fdf0d566;color:var(--cream);text-decoration:none;padding:7px 12px;border-radius:999px;font-size:.88rem;font-weight:750;transition:.2s}
+.nav-link:hover,.home-btn:hover{background:var(--blue);color:var(--navy)}
+.home-btn{background:var(--red);border-color:var(--red)}
+.hero{background:var(--navy);color:var(--cream);padding:76px 22px 90px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #669bbc55;border-radius:50%;pointer-events:none}
+.hero:before{width:390px;height:390px;right:-100px;top:-190px}
+.hero:after{width:500px;height:500px;right:100px;bottom:-360px}
+.hero-inner{max-width:1150px;margin:auto;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:var(--blue);color:var(--navy);padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.04;max-width:850px;margin:18px 0;letter-spacing:-.045em}
+.hero p{color:#e9e2d4;max-width:700px;font-size:1.1rem}
+.hero-cta{display:inline-block;margin-top:17px;background:var(--cream);color:var(--navy);text-decoration:none;padding:12px 19px;border-radius:12px;font-weight:900}
+.hero-art{position:absolute;right:5%;bottom:18px;font-size:clamp(5rem,12vw,9rem);opacity:.95;filter:drop-shadow(0 12px 0 #0002);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px) rotate(4deg)}}
+.layout{max-width:1200px;margin:-28px auto 0;padding:0 22px 70px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:25px;position:relative}
+.sidebar{align-self:start;position:sticky;top:82px;background:var(--white);border:1px solid #00304914;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.sidebar h3{color:var(--navy);margin:0 0 12px;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
+.sidebar a{display:block;padding:9px 10px;text-decoration:none;border-radius:10px;color:var(--muted);font-size:.91rem;font-weight:700}
+.sidebar a:hover{background:var(--cream);color:var(--red)}
+main{min-width:0}
+.card{background:var(--white);border:1px solid #00304914;border-radius:var(--radius);padding:clamp(22px,4vw,36px);margin-bottom:22px;box-shadow:var(--shadow)}
+.section-kicker{color:var(--red);text-transform:uppercase;font-weight:900;letter-spacing:.12em;font-size:.75rem}
+h2{color:var(--navy);font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.2;margin:7px 0 15px}
+h3{color:var(--navy);margin:18px 0 7px}
+p{margin:9px 0 14px}
+.objective-grid,.concept-grid,.level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.mini{background:var(--cream);border-left:4px solid var(--blue);padding:15px 16px;border-radius:12px}
+.mini strong{color:var(--navy);display:block;margin-bottom:3px}
+.definition{background:#eaf2f6;border-radius:14px;padding:17px 19px;border-left:5px solid var(--blue);margin:16px 0}
+.definition strong{color:var(--navy)}
+.callout{background:var(--navy);color:var(--cream);border-radius:16px;padding:20px;margin-top:16px}
+.callout strong{color:#b8d6e7}
+.tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.75rem;font-weight:900}
+.tag.red{background:var(--red);color:white}.tag.blue{background:var(--blue);color:var(--navy)}
+.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.visual-card{border-radius:16px;padding:18px;background:#edf4f7;border:1px solid #00304912;overflow:hidden}
+.visual-card h3{margin:5px 0;color:var(--navy)}
+.visual{min-height:145px;display:flex;align-items:center;justify-content:center;font-size:4.6rem;gap:12px}
+.visual .emoji{display:inline-block;animation:bob 2s ease-in-out infinite}
+.visual .emoji:nth-child(2){animation-delay:.25s}.visual .emoji:nth-child(3){animation-delay:.5s}
+@keyframes bob{50%{transform:translateY(-10px) rotate(5deg)}}
+.butterfly-scene{background:linear-gradient(135deg,#fdf0d5,#e7f0f4);border-radius:16px;padding:18px;margin:16px 0;text-align:center}
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;align-items:center}
+.stage{background:#fffdf8;border-radius:13px;padding:13px 7px;border:1px solid #00304918}
+.stage .emoji{font-size:2.6rem;display:block}
+.stage b{display:block;color:var(--navy);font-size:.9rem}
+.arrow{color:var(--red);font-weight:900;font-size:1.4rem}
+.rain-scene{height:220px;border-radius:15px;position:relative;overflow:hidden;background:linear-gradient(#669bbc,#b8d6e7 62%,#3b829f 63%);margin:15px 0}
+.cloud{position:absolute;top:25px;left:15%;font-size:3.6rem;filter:grayscale(1) brightness(2)}
+.house{position:absolute;bottom:48px;right:18%;font-size:5rem}
+.water{position:absolute;bottom:0;left:0;right:0;height:36px;background:#246b91;animation:rise 4s ease-in-out infinite alternate}
+@keyframes rise{to{height:95px}}
+.raindrop{position:absolute;top:-15px;color:#e5f5ff;font-size:1.5rem;animation:rain 1.1s linear infinite}
+.raindrop:nth-child(2){left:30%;animation-delay:.3s}.raindrop:nth-child(3){left:48%;animation-delay:.6s}.raindrop:nth-child(4){left:70%;animation-delay:.15s}.raindrop:nth-child(5){left:85%;animation-delay:.45s}
+@keyframes rain{to{transform:translateY(245px)}}
+.motion-demo{background:var(--cream);border-radius:14px;padding:18px;margin:12px 0;overflow:hidden}
+.ball{width:48px;height:48px;border-radius:50%;background:var(--red);box-shadow:inset -8px -8px 0 #0002;animation:travel 2.2s ease-in-out infinite alternate}
+@keyframes travel{to{transform:translateX(min(55vw,430px))}}
+.type-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.type-item{padding:15px;border-radius:13px;background:#eaf2f6}
+.type-item b{color:var(--navy)}
+.quiz-question{padding:16px 0;border-bottom:1px solid #e5e9e9}
+.quiz-question:last-child{border:0}
+.quiz-question p{font-weight:850;color:var(--navy)}
+.option{display:block;margin:7px 0;font-weight:500}
+.option input{accent-color:var(--red);margin-right:8px}
+button{border:0;border-radius:11px;background:var(--red);color:white;padding:11px 17px;font-weight:850;cursor:pointer;font:inherit}
+button:hover{background:var(--navy)}
+.score-box{margin-top:15px;padding:15px;border-radius:12px;background:var(--cream);color:var(--navy);font-weight:800;display:none}
+footer{text-align:center;padding:30px 20px;background:var(--navy);color:var(--cream)}
+footer span{color:var(--blue);font-weight:900}
+@media(max-width:850px){.layout{grid-template-columns:1fr;margin-top:-20px}.sidebar{position:static}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nav-link{display:none}.hero-art{opacity:.25;right:2%}}
+@media(max-width:560px){.nav-wrap{padding:12px 15px}.hero{padding:58px 18px 70px}.layout{padding-left:14px;padding-right:14px}.objective-grid,.concept-grid,.level-grid,.visual-grid,.type-list{grid-template-columns:1fr}.cycle{grid-template-columns:repeat(2,1fr)}.arrow{display:none}.sidebar nav{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="nav-wrap">
+  <div class="brand">LEARNING <span>EXEMPLAR</span></div>
+  <div class="nav-actions">
+    <a class="nav-link" href="#objectives">Objectives</a><a class="nav-link" href="#multimedia">Multimedia</a>
+    <a class="nav-link" href="#animation">Animation</a><a class="nav-link" href="#types">Types</a>
+  <a class="home-btn" href="home.html" aria-label="Go to home page">⌂ Home</a>
+  </div>
+</div></header>
+
+<section class="hero" id="top"><div class="hero-inner">
+  <span class="eyebrow">Digital Media • Interactive Lesson</span>
+  <h1>Multimedia Elements:<br>Animation &amp; Dynamic Visuals</h1>
+  <a class="hero-cta" href="#objectives">Start the lesson ↓</a>
+</div><div class="hero-art" aria-hidden="true">🎞️✨</div></section>
+
+<div class="layout" id="lesson-start">
+<aside class="sidebar"><h3>Lesson guide</h3><nav>
+  <a href="#objectives">01 · Objectives</a><a href="#multimedia">02 · Multimedia</a>
+  <a href="#animation">03 · Animation</a><a href="#uses">04 · What animation shows</a>
+  <a href="#elements">05 · Effective elements</a><a href="#types">06 · Types of motion</a>
+  <a href="#dynamic">07 · Dynamic visuals</a>
+</nav></aside>
+
+<main>
+<section class="card" id="objectives">
+  <div class="section-kicker">Before you begin</div><h2>Learning objectives</h2>
+  <p>By the end of this lesson, you should be able to:</p>
+  <div class="objective-grid">
+    <div class="mini"><strong>Explain multimedia</strong>Describe how different forms of media are combined.</div>
+    <div class="mini"><strong>Define animation</strong>Explain how planned images or objects create the appearance of movement or change.</div>
+    <div class="mini"><strong>Identify motion types</strong>Recognize 2D, 2.5D, 3D, stop motion, and motion graphics.</div>
+    <div class="mini"><strong>Evaluate visuals</strong>Recognize the elements that make an informational animation useful and clear.</div>
+  </div>
+</section>
+
+<section class="card" id="multimedia">
+  <div class="section-kicker">Part 01 · The big idea</div><h2>What is multimedia?</h2>
+  <div class="definition"><strong>Multimedia</strong> is the fusion of diverse forms of media such as text, videos, images, and audio.</div>
+  <p>These media forms work together to communicate information in different ways.</p>
+  <div class="visual-grid">
+    <div class="visual-card"><div class="visual"><span class="emoji">📝</span></div><h3>Text</h3><p>Written words and labels that explain the message.</p></div>
+    <div class="visual-card"><div class="visual"><span class="emoji">🖼️</span></div><h3>Images</h3><p>Pictures and illustrations that help people see an idea.</p></div>
+    <div class="visual-card"><div class="visual"><span class="emoji">🎬</span></div><h3>Videos</h3><p>Moving visual content that can show events and processes.</p></div>
+    <div class="visual-card"><div class="visual"><span class="emoji">🔊</span></div><h3>Audio</h3><p>Sound, narration, and music that add an auditory layer.</p></div>
+  </div>
+</section>
+
+<section class="card" id="animation">
+  <div class="section-kicker">Part 02 · Movement and change</div><h2>What is animation?</h2>
+  <div class="definition"><strong>Animation</strong> is a visual technique that creates the appearance of movement or change by displaying images or objects in a planned sequence.</div>
+  <p>When images are shown in an intentional order, viewers perceive motion or a change from one moment to the next.</p>
+  <h3>See a simple motion example</h3>
+  <div class="motion-demo" aria-label="A ball moving from left to right"><div class="ball"></div></div>
+  <p><span class="tag blue">Visual example</span> The moving ball demonstrates movement and direction.</p>
+  <div class="butterfly-scene">
+    <h3>The life cycle of a butterfly</h3><p>A planned sequence can make a process easier to understand.</p>
+    <div class="cycle">
+      <div class="stage"><span class="emoji">🥚</span><b>1. Egg</b></div><div class="arrow">→</div>
+      <div class="stage"><span class="emoji">🐛</span><b>2. Caterpillar (Larva)</b></div><div class="arrow">→</div>
+      <div class="stage"><span class="emoji">🟤</span><b>3. Chrysalis (Pupa)</b></div><div class="arrow">→</div>
+      <div class="stage"><span class="emoji">🦋</span><b>4. Butterfly</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="uses">
+  <div class="section-kicker">Part 03 · Why animation matters</div><h2>What can animations show?</h2>
+  <p>Animations can help show:</p>
+  <div class="concept-grid">
+    <div class="mini"><strong>Movements</strong>How something moves from one place to another.</div>
+    <div class="mini"><strong>Changes over time</strong>How something changes from an earlier state to a later one.</div>
+    <div class="mini"><strong>Sequence</strong>The order in which steps or events happen.</div>
+    <div class="mini"><strong>Cause and effect</strong>How one event can lead to another.</div>
+    <div class="mini"><strong>Processes</strong>How something happens step by step.</div>
+    <div class="mini"><strong>Comparisons</strong>How two or more things are alike or different.</div>
+    <div class="mini"><strong>Hard-to-see events</strong>Events that are invisible or difficult to observe.</div>
+  </div>
+  <h3>Example: heavy rain and rising floodwater</h3>
+  <p>A written sentence can tell us that floodwater rises quickly during intense rain. A visual can help us imagine the change.</p>
+  <div class="rain-scene" role="img" aria-label="Animated rain falling over a house while water level rises">
+    <span class="cloud">☁️</span><span class="house">🏠</span>
+    <span class="raindrop" style="left:12%">╲</span><span class="raindrop">╲</span><span class="raindrop">╲</span><span class="raindrop">╲</span><span class="raindrop">╲</span>
+    <div class="water"></div>
+  </div>
+  <div class="callout"><strong>Animations strengthen informational texts</strong><br>They can make information more visible, understandable, memorable, engaging, and accessible.</div>
+</section>
+
+<section class="card" id="elements">
+  <div class="section-kicker">Part 04 · Design with purpose</div><h2>Elements of effective animation</h2>
+  <p>Effective animation uses movement intentionally and helps the viewer follow the message.</p>
+  <div class="level-grid">
+    <div class="mini"><strong>Movement</strong>What is moving or changing?</div>
+    <div class="mini"><strong>Direction</strong>Which way does the object move?</div>
+    <div class="mini"><strong>Speed</strong>How quickly does the movement happen?</div>
+    <div class="mini"><strong>Sequence</strong>What happens first, next, and last?</div>
+    <div class="mini"><strong>Timing</strong>When does an element appear or disappear? Is it too fast, too slow, or appropriate?</div>
+    <div class="mini"><strong>Labels</strong>Which part is important and needs to be identified?</div>
+    <div class="mini"><strong>Highlight</strong>Which part receives special attention?</div>
+    <div class="mini"><strong>Transitions</strong>How does it move from one stage to another?</div>
+  </div>
+  <div class="callout"><strong>A useful informational animation should have:</strong><br>Purposeful movement · readable text · logical sequence · appropriate speed · clear labels · consistent visual organization · limited decorative effects.</div>
+</section>
+
+<section class="card" id="types">
+  <div class="section-kicker">Part 05 · Different ways to create motion</div><h2>Types of motion</h2>
+  <div class="type-list">
+    <div class="type-item"><div class="visual"><span class="emoji">🎨</span></div><b>2D Animation</b><p>Creates moving images in a two-dimensional setup (height and width). Characters and objects appear flat.</p></div>
+    <div class="type-item"><div class="visual"><span class="emoji">🔥</span></div><b>2.5D Animation</b><p>Objects and characters are presented to create an illusion of 3D in a flat 2D perspective.</p></div>
+    <div class="type-item"><div class="visual"><span class="emoji">🧊</span></div><b>3D Animation</b><p>Involves depth alongside width and height. Graphics can carry a sense of depth and realism.</p></div>
+    <div class="type-item"><div class="visual"><span class="emoji">🧸📸</span></div><b>Stop Motion Animation</b><p>Uses real objects. The objects are moved slightly and photographed; the photos are then played in sequence.</p></div>
+    <div class="type-item"><div class="visual"><span class="emoji">🔤</span></div><b>Motion Graphics</b><p>Uses moving text, shapes, icons, symbols, and other graphic elements.</p></div>
+  </div>
+</section>
+
+<section class="card" id="dynamic">
+  <div class="section-kicker">Part 06 · Beyond still images</div><h2>Dynamic visuals and design</h2>
+  <div class="definition"><strong>Dynamic visuals/design</strong> provide a richer experience by incorporating elements like motion graphics and interactivity.</div>
+  <p>This concept can also extend to logos. A dynamic logo can transform, adding depth beyond mere appearance.</p>
+  <div class="visual-grid">
+    <div class="visual-card"><div class="visual"><span class="emoji">✨</span><span class="emoji">🔄</span></div><h3>Transformation</h3><p>A visual element can change its appearance or form.</p></div>
+    <div class="visual-card"><div class="visual"><span class="emoji">🖱️</span><span class="emoji">💡</span></div><h3>Interactivity</h3><p>Viewers can interact with elements instead of only viewing a still image.</p></div>
+  </div>
+</section>
+
+</main></div>
+<footer><p><span>Learning Exemplar</span> · Multimedia Elements: Animation &amp; Dynamic Visuals</p><a class="home-btn" href="home.html">⌂ Back to Home</a></footer>
+</body></html>

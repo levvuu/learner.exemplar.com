@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activities | Learner Exemplar</title>
+<style>
+  /* Tokens (same palette as the lessons) */
+  :root { --navy:#003049; --blue:#669BBC; --red:#780000; --cream:#FDF0D5; --white:#fffdf8; --ink:#14232c; }
+  * { box-sizing: border-box; }
+  body { cursor:crosshair; margin:0; background:var(--cream); color:var(--ink); font-family:Inter,system-ui,sans-serif; line-height:1.6; }
+  header { background:var(--navy); color:var(--cream); padding:14px 22px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; }
+  header b span { color:var(--blue); }
+  .home { background:var(--red); color:var(--cream); text-decoration:none; padding:8px 13px; border-radius:999px; font-weight:700; font-size:.9rem; }
+  .hero { background:var(--navy); color:var(--cream); padding:50px 22px 60px; }
+  .wrap { max-width:860px; margin:auto; }
+  h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.1; margin:0 0 8px; }
+  .hero p { color:#e9e2d4; margin:0; }
+  main { max-width:860px; margin:-28px auto 60px; padding:0 18px; }
+  .card { background:var(--white); border-radius:20px; padding:26px; margin-bottom:20px; box-shadow:0 12px 30px rgba(0,48,73,.1); }
+  .kicker { color:var(--red); font-weight:800; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; }
+  h2 { color:var(--navy); margin:4px 0 8px; }
+  .task { background:#eaf2f6; border-left:5px solid var(--blue); border-radius:12px; padding:12px 16px; margin:12px 0; }
+  label { display:block; font-weight:700; color:var(--navy); margin:12px 0 4px; }
+  textarea { width:100%; min-height:64px; padding:10px; border:1px solid #c9d3d6; border-radius:10px; font:inherit; background:#fff; }
+  details { margin-top:12px; background:var(--cream); border-radius:12px; padding:10px 14px; }
+  summary { cursor:pointer; font-weight:800; color:var(--red); }
+  :focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header><b>LEARNING <span>EXEMPLAR</span></b><a class="home" href="home.html">⌂ Home</a></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Activities</h1>
+  <p>Write your answers first, then open “Sample answer” to compare. Your answers are not saved or scored.</p>
+</div></section>
+
+<main>
+  <!-- 1. Diction -->
+  <section class="card">
+    <div class="kicker">Diction</div><h2>Choose precise words</h2>
+    <div class="task">Rewrite the sentence with accurate, specific words: <b>“The weather was really bad.”</b></div>
+    <label for="a1">Your sentence</label><textarea id="a1"></textarea>
+    <details><summary>Sample answer</summary>The community experienced heavy rainfall and strong winds.</details>
+  </section>
+
+  <!-- 2. Style -->
+  <section class="card">
+    <div class="kicker">Style</div><h2>Informal to formal</h2>
+    <div class="task">Rewrite in a formal, objective style: <b>“Plastic pollution is really destroying everything and it’s super terrible!”</b></div>
+    <label for="a2">Your sentence</label><textarea id="a2"></textarea>
+    <details><summary>Sample answer</summary>Plastic pollution can harm marine life and contribute to environmental problems.</details>
+  </section>
+
+  <!-- 3. Sentence function -->
+  <section class="card">
+    <div class="kicker">Sentence function</div><h2>Transform this sentence</h2>
+    <div class="task"><b>“Influenza is a contagious viral infection caused by influenza viruses which is currently increasing case in Cavite.”</b><br>Write it as a declarative (states), an interrogative (asks), and an imperative (commands) sentence.</div>
+    <label for="a3a">Declarative</label><textarea id="a3a"></textarea>
+    <label for="a3b">Interrogative</label><textarea id="a3b"></textarea>
+    <label for="a3c">Imperative</label><textarea id="a3c"></textarea>
+    <details><summary>Sample answers</summary>
+      Declarative: Influenza cases are increasing in Cavite.<br>
+      Interrogative: Why are influenza cases increasing in Cavite?<br>
+      Imperative: Wash your hands often to protect yourself from influenza.
+    </details>
+  </section>
+
+  <!-- 4. Animation -->
+  <section class="card">
+    <div class="kicker">Animation and dynamic visuals</div><h2>Plan an animation</h2>
+    <div class="task">A written line says <b>“Floodwater can rise quickly during intense rain.”</b> A still image shows rain and puddles. Plan an animation that explains it better.</div>
+    <label for="a4a">Which type of motion would you use? (2D, 2.5D, 3D, stop motion, or motion graphics) Why?</label><textarea id="a4a"></textarea>
+    <label for="a4b">Describe the movement, direction, speed, and sequence.</label><textarea id="a4b"></textarea>
+    <label for="a4c">What labels or highlights would help the viewer? How would the animation change from one stage to the next?</label><textarea id="a4c"></textarea>
+    <details><summary>Sample answer</summary>
+      2D animation or motion graphics: rain falls from the top, water level rises slowly in the street from left to right, then reaches the house steps. Label “Water level”, highlight the rising line, and fade between stages. Keep the text readable, the speed steady, and the decoration minimal.
+    </details>
+  </section>
+
+  <!-- 5. Extracting significant information -->
+  <section class="card">
+    <div class="kicker">Extracting significant information</div><h2>Find what matters</h2>
+    <div class="task">Infographic: a thermometer showing 42°C, a closed school, and an arrow to a laptop. Caption: <b>“Nearly 4,000 schools shifted to alternative learning because of extreme heat.”</b></div>
+    <label for="a5a">Main idea</label><textarea id="a5a"></textarea>
+    <label for="a5b">Cause and possible effect</label><textarea id="a5b"></textarea>
+    <label for="a5c">Evidence</label><textarea id="a5c"></textarea>
+    <label for="a5d">Summary in your own words</label><textarea id="a5d"></textarea>
+    <details><summary>Sample answer</summary>
+      Main idea: Extreme heat forced many schools to change how they teach.<br>
+      Cause: extreme heat (42°C). Effect: schools closed and moved to alternative learning.<br>
+      Evidence: nearly 4,000 schools; 42°C.<br>
+      Summary: Very hot weather made classrooms unsuitable, so almost 4,000 schools switched to other ways of learning.
+    </details>
+  </section>
+</main>
+</body>
+</html>

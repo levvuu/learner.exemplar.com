@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Sort Game | Learner Exemplar</title>
+<style>
+  :root { --navy:#003049; --blue:#669BBC; --red:#780000; --cream:#FDF0D5; --white:#fffdf8; --ink:#14232c; }
+  * { box-sizing:border-box; }
+  body { 
+    cursor: crosshair; margin:0; min-height:100vh; background:var(--cream); color:var(--ink); font-family:Inter,system-ui,sans-serif; display:flex; flex-direction:column; }
+  header { background:var(--navy); color:var(--cream); padding:14px 22px; display:flex; justify-content:space-between; align-items:center; }
+  header b span { color:var(--blue); }
+  .home { background:var(--red); color:var(--cream); text-decoration:none; padding:8px 13px; border-radius:999px; font-weight:700; font-size:.9rem; }
+  main { flex:1; display:grid; place-items:center; padding:20px; }
+  .card { background:var(--white); width:100%; max-width:560px; border-radius:20px; padding:28px; box-shadow:0 12px 30px rgba(0,48,73,.12); text-align:center; }
+  .bar { display:flex; justify-content:space-between; color:var(--navy); font-weight:800; font-size:.9rem; }
+  .topic { color:var(--red); font-weight:800; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; margin-top:18px; }
+  #q { background:var(--navy); color:var(--cream); border-radius:16px; padding:22px; margin:10px 0 18px; font-size:1.25rem; font-weight:700; min-height:100px; display:grid; place-items:center; }
+  .opts { display:grid; gap:10px; }
+  button { font:inherit; font-weight:800; padding:13px; border:2px solid var(--blue); background:var(--cream); color:var(--navy); border-radius:12px; cursor:pointer; }
+  button:hover:not(:disabled) { background:var(--blue); }
+  button.ok { background:#2f7d4f; border-color:#2f7d4f; color:#fff; }
+  button.no { background:var(--red); border-color:var(--red); color:#fff; }
+  #msg { min-height:1.6em; margin-top:12px; font-weight:700; color:var(--navy); }
+  .play { background:var(--red); border-color:var(--red); color:var(--cream); margin-top:14px; }
+  :focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header><b>LEARNING <span>EXEMPLAR</span></b><a class="home" href="home.html">⌂ Home</a></header>
+<main><div class="card" id="game"></div></main>
+
+<script>
+  // Question pool: [topic, prompt, options, correct option index]
+  const S = ["Declarative", "Interrogative", "Imperative"];
+  const POOL = [
+    ["Sentence function", "Influenza is a contagious viral infection.", S, 0],
+    ["Sentence function", "Why is proper waste disposal important?", S, 1],
+    ["Sentence function", "Conserve energy by turning off the switch.", S, 2],
+    ["Style", "Plastic pollution is super terrible!", ["Informal and emotional", "Formal and objective"], 0],
+    ["Style", "Plastic pollution can harm marine life.", ["Informal and emotional", "Formal and objective"], 1],
+    ["Diction", "Specialized words used within a particular profession.", ["Formal", "Technical", "Jargon"], 2],
+    ["Diction", "Which sentence is more specific? ", ["The weather was really bad.", "The community experienced heavy rainfall and strong winds."], 1],
+    ["Animation", "Real objects are moved slightly and photographed, then played in sequence.", ["Stop motion", "Motion graphics", "3D animation"], 0],
+    ["Animation", "Moving text, shapes, icons, and symbols.", ["Stop motion", "Motion graphics", "2D animation"], 1],
+    ["Significant information", "“Nearly 4,000 schools shifted to alternative learning because of extreme heat.”", ["Significant", "Extra detail"], 0],
+    ["Significant information", "The infographic’s background is orange.", ["Significant", "Extra detail"], 1]
+  ];
+  const ROUNDS = 8, game = document.getElementById("game");
+  let deck, i, score;
+
+  function start() {
+    deck = [...POOL].sort(() => Math.random() - .5).slice(0, ROUNDS);
+    i = 0; score = 0; show();
+  }
+  function show() {
+    if (i >= ROUNDS) return end();
+    const [topic, prompt, opts] = deck[i];
+    game.innerHTML = `<div class="bar"><span>Question ${i + 1}/${ROUNDS}</span><span>Score: ${score}</span></div>
+      <div class="topic">${topic}</div><div id="q">${prompt}</div>
+      <div class="opts">${opts.map((o, n) => `<button data-n="${n}">${o}</button>`).join("")}</div><div id="msg"></div>`;
+    game.querySelectorAll(".opts button").forEach(b => b.onclick = () => answer(+b.dataset.n));
+  }
+  function answer(n) {
+    const right = deck[i][3], btns = game.querySelectorAll(".opts button");
+    btns.forEach(b => b.disabled = true);
+    btns[right].classList.add("ok");
+    if (n === right) score++; else btns[n].classList.add("no");
+    document.getElementById("msg").textContent = n === right ? "Correct!" : "Not quite. Green is the answer.";
+    i++; setTimeout(show, 1100);
+  }
+  function end() {
+    const t = score >= ROUNDS - 1 ? "Excellent!" : score >= ROUNDS / 2 ? "Good job!" : "Keep practicing!";
+    game.innerHTML = `<div class="topic">Game over</div><div id="q">${t}<br>You scored ${score} / ${ROUNDS}</div>
+      <button class="play" id="again">Play again</button>`;
+    document.getElementById("again").onclick = start;
+  }
+  start();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About The Creator</title>
+<style>
+  /* Palette: change colors here */
+  :root { --black:#0a0a0a; --panel:#161616; --red:#d90429; --dark-red:#8d0801; --text:#f2f2f2; --muted:#a8a8a8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { cursor:crosshair; margin:0; background:var(--black); color:var(--text); font-family:Inter,system-ui,sans-serif; line-height:1.65; }
+  nav { position:sticky; top:0; z-index:10; background:#000; border-bottom:2px solid var(--red); padding:12px 22px; display:flex; justify-content:space-between; align-items:center; }
+  nav b { color:var(--red); letter-spacing:.08em; }
+  nav a { color:var(--text); text-decoration:none; margin-left:16px; font-weight:700; font-size:.9rem; }
+  nav a:hover { color:var(--red); }
+  .wrap { max-width:960px; margin:auto; padding:0 20px; }
+  .hero { padding:60px 0 40px; display:flex; gap:32px; align-items:center; flex-wrap:wrap; }
+  .avatar { width:210px; height:210px; border-radius:50%; object-fit:cover; background:#fff; border:5px solid var(--red); box-shadow:0 0 30px rgba(217,4,41,.45); }
+  .tag { color:var(--red); font-weight:800; letter-spacing:.15em; text-transform:uppercase; font-size:.8rem; }
+  h1 { font-size:clamp(2.2rem,6vw,3.8rem); line-height:1.05; margin:6px 0 10px; }
+  h1 span { color:var(--red); }
+  h2 { color:var(--red); border-left:5px solid var(--red); padding-left:12px; margin:0 0 14px; }
+  .lead { color:var(--muted); max-width:520px; margin:0; }
+  section { margin:34px 0; }
+  .card { background:var(--panel); border:1px solid #2a2a2a; border-radius:16px; padding:22px; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .fact { background:var(--panel); border-top:4px solid var(--red); border-radius:12px; padding:14px 16px; }
+  .fact small { color:var(--muted); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+  .fact div { font-weight:700; margin-top:2px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--dark-red); border-radius:14px; overflow:hidden; }
+  figure img { width:100%; height:300px; object-fit:cover; display:block; background:#fff; }
+  figcaption { padding:10px 14px; color:var(--muted); font-size:.9rem; }
+  ul { padding-left:20px; } li { margin:6px 0; }
+  .links a { display:inline-block; margin:4px 8px 4px 0; padding:9px 16px; border:2px solid var(--red); color:var(--text); text-decoration:none; border-radius:999px; font-weight:700; }
+  .links a:hover { background:var(--red); }
+  footer { text-align:center; padding:28px; border-top:2px solid var(--red); color:var(--muted); margin-top:40px; }
+  :focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+</style>
+</head>
+<body>
+<nav><b>About the Supercool Creator of All Time</b><div><a href="#about">About</a><a href="#facts">Facts</a><a href="#gallery">Gallery</a><a href="#links">Links</a></div></nav>
+
+<div class="wrap">
+  <!-- ===== HERO: replace the name and the intro line ===== -->
+  <header class="hero">
+      <a class="home-btn" href="home.html" aria-label="Go to home page" style="color: #f2f2f2;">⌂ Home</a>
+    <img class="avatar" src="moop.jpg" alt="Profile picture">
+    <div>
+      <div class="tag">Hiiiiii, I'm</div>
+      <h1>Yuffae <span> Carpila </span></h1>
+       <h2> 10 <span> Aphrodite</span></h2>
+      <p class="lead">Im a chud and i dont like studying lol</p>
+    </div>
+  </header>
+
+  <!-- ===== ABOUT: write a paragraph about yourself ===== -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card"><p style= "font-size: larger;"color: #f2f2f2:">Im making this website so I can pass on TLE.. yes </p></div>
+  </section>
+
+  <!-- ===== FACTS: edit each label/value, copy a .fact block to add more ===== -->
+  <section id="facts">
+    <h2>Quick Facts</h2>
+    <div class="facts">
+      <div class="fact"><small>Nickname</small><div>Yu, yupey, fae, pey, paye</div></div>
+      <div class="fact"><small>Age</small><div>15</div></div>
+      <div class="fact"><small>School</small><div>Tropical Village National High School</div></div>
+      <div class="fact"><small>Favorite game</small><div>Minecraffffttt</div></div>
+      <div class="fact"><small>Favorite food</small><div>Pizza</div></div>
+    </div>
+  </section>
+
+  <!-- ===== INTERESTS: edit the list items ===== -->
+  <section>
+    <h2>Hobbies &amp; Interests</h2>
+    <div class="card"><ul><li>Playing Video games like Resident Evil 2 Remake, Rise of the Tomb Raider, Arknights, and Especially Minecraft! and other video games as well ^_^</li>
+      <li>I play guitar and bass! (for bass, kinda lol) </li>
+      <li>Im decent at drawing and painting!</li>
+    </ul>
+  </div>
+  </section>
+
+  <!-- ===== GALLERY: change the captions (images are in the images folder) ===== -->
+  <section id="gallery">
+    <h2>Honorable Mention</h2>
+    <div class="gallery">
+      <figure><img src="sharpness-conexion.gif" alt="Animated clip"><figcaption>I really like watching this guy</figcaption></figure>
+      <figure><img src="conexion-sharpness.gif" alt="Animated clip in the snow"><figcaption>His name is Sharpness</figcaption></figure>
+      <figure><img src="sharp.png" alt="Chibi chef drawing"><figcaption>But also goes by Conexion</figcaption></figure>
+   <h4> I genuinely couldnt do this without watching him so W</h4>
+    </div>
+  </section>
+
+  <!-- ===== LINKS: replace each # with your real link ===== -->
+  <section id="links">
+    <h2>Contact Me Here/Socials</h2>
+    <div class="links"><a href="https://www.facebook.com/levvyuu/">Facebook: Yuffae Carpila</a><a href="https://www.facebook.com/kmeownyules/">Facebook #2</a><a href="https://discord.com/user/@842779365876170772">Discord: levvuu_</a><a href="https://www.instagram.com/yuu_rnx">Instagram: yuu_rnx</a><a href="mailto:yuffaecarpila14@gmail.com">Email: yuffaecarpila14@gmail.com</a></div>
+  </section>
+</div>
+
+<footer>Made by <b style="color:var(--red)">Yuffaecute</b>
+   <a class="home-btn" href="home.html">⌂ Back to Home</a>
+</footer>
+
+</body>
+</html>
